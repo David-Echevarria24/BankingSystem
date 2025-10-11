@@ -136,4 +136,31 @@ namespace BankAccountProj
         }
     }
 
+    /// <summary>
+    /// Data model for persisting account information to JSON
+    /// </summary>
+    public class AccountData
+    {
+        public string AccountNumber { get; set; } = "";
+        public string AccountName { get; set; } = "";
+        public decimal Balance { get; set; }
+        public string Pin { get; set; } = "";
+        public bool IsLocked { get; set; }
+        public DateTime LastAccessTime { get; set; }
+        public List<TransactionData> Transactions { get; set; } = new();
+    }
+
+    /// <summary>
+    /// Data model for persisting transaction information to JSON
+    /// </summary>
+    public class TransactionData
+    {
+        public string TransactionId { get; set; } = "";
+        public DateTime Timestamp { get; set; }
+        public string Type { get; set; } = "";
+        public decimal Amount { get; set; }
+        public decimal BalanceAfter { get; set; }
+        public string Description { get; set; } = "";
+        public string? TargetAccount { get; set; }
+    }
 }

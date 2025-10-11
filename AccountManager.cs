@@ -85,7 +85,7 @@ namespace BankAccountProj
             
             foreach (var account in loadedAccounts)
             {
-                if (account is BankAccount bankAccount)
+                if (account is BankAccountSOLID bankAccount)
                 {
                     bankAccount.SetAuthenticationService(_authenticationService);
                 }
