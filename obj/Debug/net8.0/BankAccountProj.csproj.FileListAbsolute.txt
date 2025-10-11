@@ -1,0 +1,15 @@
+C:\Demos\CSharp\BankingSystem\bin\Debug\net8.0\BankAccountProj.exe
+C:\Demos\CSharp\BankingSystem\bin\Debug\net8.0\BankAccountProj.deps.json
+C:\Demos\CSharp\BankingSystem\bin\Debug\net8.0\BankAccountProj.runtimeconfig.json
+C:\Demos\CSharp\BankingSystem\bin\Debug\net8.0\BankAccountProj.dll
+C:\Demos\CSharp\BankingSystem\bin\Debug\net8.0\BankAccountProj.pdb
+C:\Demos\CSharp\BankingSystem\obj\Debug\net8.0\BankAccountProj.GeneratedMSBuildEditorConfig.editorconfig
+C:\Demos\CSharp\BankingSystem\obj\Debug\net8.0\BankAccountProj.AssemblyInfoInputs.cache
+C:\Demos\CSharp\BankingSystem\obj\Debug\net8.0\BankAccountProj.AssemblyInfo.cs
+C:\Demos\CSharp\BankingSystem\obj\Debug\net8.0\BankAccountProj.csproj.CoreCompileInputs.cache
+C:\Demos\CSharp\BankingSystem\obj\Debug\net8.0\BankAccountProj.sourcelink.json
+C:\Demos\CSharp\BankingSystem\obj\Debug\net8.0\BankAccountProj.dll
+C:\Demos\CSharp\BankingSystem\obj\Debug\net8.0\refint\BankAccountProj.dll
+C:\Demos\CSharp\BankingSystem\obj\Debug\net8.0\BankAccountProj.pdb
+C:\Demos\CSharp\BankingSystem\obj\Debug\net8.0\BankAccountProj.genruntimeconfig.cache
+C:\Demos\CSharp\BankingSystem\obj\Debug\net8.0\ref\BankAccountProj.dll
