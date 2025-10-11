@@ -1,17 +1,17 @@
-# 🏦 Advanced Banking System Application
+# 🏦 Enterprise Banking System Application
 
 [![.NET](https://img.shields.io/badge/.NET-8.0-purple.svg)](https://dotnet.microsoft.com/)
 [![C#](https://img.shields.io/badge/C%23-11.0-blue.svg)](https://docs.microsoft.com/en-us/dotnet/csharp/)
+[![SOLID](https://img.shields.io/badge/Architecture-SOLID-blue.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)]()
 
-A **enterprise-grade** console-based banking application built with C# that simulates real banking operations with advanced security, error handling, and user experience features.
+A **professional-grade** console banking application built with C# following **SOLID principles** and enterprise design patterns. Features advanced security, comprehensive transaction management, and production-ready architecture.
 
 ## 🌟 **System Workflow Overview**
 
 ```mermaid
 flowchart TD
-    A[🚀 Start Application] --> B[ Create Account]
+    A[🚀 Start Application] --> B[👤 Create Account]
     B --> C[🔐 Set 4-Digit PIN]
     C --> D[🏠 Main Menu]
     
@@ -21,81 +21,119 @@ flowchart TD
     D --> H[💸 Transfer Funds]
     D --> I[📊 View History]
     D --> J[🔑 Change PIN]
-    D --> K[ Exit]
+    D --> K[🗑️ Delete Account]
+    D --> L[👨‍💼 Admin Functions]
+    D --> M[🚪 Exit]
     
-    E --> L{🔐 PIN Required}
-    F --> L
-    G --> L
-    H --> L
-    I --> L
-    J --> L
+    E --> N{🔐 PIN Required}
+    F --> N
+    G --> N
+    H --> N
+    I --> N
+    J --> N
+    K --> O{⚠️ Confirm Delete}
     
-    L -->|✅ Valid PIN| M[✅ Execute Operation]
-    L -->|❌ Invalid PIN| N[� Try Again or Cancel]
+    O -->|✅ Confirmed| N
+    O -->|❌ Cancel| D
     
-    M --> O[💾 Auto-Save Data]
-    O --> D
+    N -->|✅ Valid PIN| P[✅ Execute Operation]
+    N -->|❌ Invalid PIN| Q[🔄 Try Again or Cancel]
     
-    N -->|🔄 Retry| L
-    N -->|❌ Cancel| D
+    P --> R[💾 Auto-Save Data]
+    R --> S{🗑️ Account Deleted?}
+    S -->|Yes| T[👋 Exit Application]
+    S -->|No| D
     
-    K --> P[💾 Save & Exit]
-    P --> Q[👋 Goodbye]
+    Q -->|🔄 Retry| N
+    Q -->|❌ Cancel| D
+    
+    L --> U[📊 View All Accounts]
+    L --> V[💾 Create Backup]
+    L --> W[📈 Statistics]
+    U --> D
+    V --> D
+    W --> D
+    
+    M --> X[💾 Save & Exit]
+    X --> Y[👋 Goodbye]
     
     style A fill:#e1f5fe
     style D fill:#f3e5f5
-    style M fill:#e8f5e8
-    style P fill:#fff3e0
+    style P fill:#e8f5e8
+    style K fill:#ffebee
+    style X fill:#fff3e0
 ```
 
-## 🚀 **Architecture Overview**
+## 🚀 **SOLID Architecture Overview**
+
+This application follows **SOLID principles** with a clean, maintainable architecture:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    🏦 Banking System Architecture                │
+│                🏦 SOLID Banking System Architecture             │
 ├─────────────────────────────────────────────────────────────────┤
-│  📱 Presentation Layer (UserInterface.cs)                      │
-│  ├── 🎮 Interactive Menus & Input Handling                     │
-│  ├── 🔐 PIN Authentication & Security                          │
-│  ├── 🔄 Recursive Error Recovery                               │
-│  └── ✨ User Experience Enhancements                           │
+│  📱 Presentation Layer                                          │
+│  ├── 🎮 ConsoleUI.cs (Pure UI Operations)                      │
+│  ├── 🎯 BankingController.cs (Business Logic Coordination)     │
+│  └── 🚀 MainProgram.cs (Dependency Injection Setup)           │
 ├─────────────────────────────────────────────────────────────────┤
-│  🧠 Business Logic Layer (BankAccount.cs)                      │
-│  ├── 💰 Core Banking Operations                                │
-│  ├── 📊 Transaction Management                                 │
-│  ├── 🛡️ Security & Validation                                  │
-│  └── 📈 Account State Management                               │
+│  🧠 Business Logic Layer                                        │
+│  ├── � BankAccountSOLID.cs (Core Account Operations)          │
+│  ├── 🔐 AuthenticationService.cs (PIN Management)              │
+│  ├── ✅ TransactionProcessor.cs (Transaction Validation)       │
+│  └── 👤 AccountManager.cs (Account Lifecycle Management)       │
+├─────────────────────────────────────────────────────────────────┤
+│  🔌 Interface Layer                                             │
+│  ├── 📜 Interfaces.cs (All Service Contracts)                  │
+│  ├── 🏦 IBankAccount (Account Operations)                      │
+│  ├── 🔐 IAuthenticationService (Security)                      │
+│  ├── 📊 ITransactionProcessor (Validation)                     │
+│  ├── 👤 IAccountManager (Management)                           │
+│  ├── � IDataPersistence (Storage)                             │
+│  ├── 🎮 IConsoleUI (User Interface)                            │
+│  └── 🎯 IBankingController (Coordination)                      │
 ├─────────────────────────────────────────────────────────────────┤
 │  🏗️ Data Models & Exceptions                                   │
 │  ├── 📄 Transaction.cs (Transaction Records)                   │
 │  ├── ⚠️ BankingExceptions.cs (Custom Errors)                   │
 │  └── 📊 TransactionType Enums                                  │
 ├─────────────────────────────────────────────────────────────────┤
-│  💾 Data Persistence Layer (DataPersistence.cs)               │
-│  ├── 🗄️ JSON File Storage                                      │
+│  💾 Data Persistence Layer                                      │
+│  ├── 🗄️ JsonDataPersistence.cs (Interface Implementation)     │
 │  ├── 🔄 Account Serialization                                  │
 │  ├── 💾 Auto-Save Operations                                   │
 │  └── 📦 Backup Management                                      │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## ✨ **Advanced Features**
+### 🎯 **SOLID Principles Applied**
 
-### 🔐 **Enterprise Security**
+| Principle | Implementation |
+|-----------|----------------|
+| **S**ingle Responsibility | Each class has one clear purpose (UI, Authentication, Transactions, etc.) |
+| **O**pen/Closed | Easy to extend with new features via interfaces without modifying existing code |
+| **L**iskov Substitution | All interface implementations are interchangeable |
+| **I**nterface Segregation | Focused interfaces with specific responsibilities |
+| **D**ependency Inversion | All dependencies point to abstractions, not concrete classes |
+
+## ✨ **Enterprise-Grade Features**
+
+### 🔐 **Advanced Security**
 - **🔑 4-Digit PIN Protection** - Secure authentication for all transactions
 - **🔒 Account Locking** - Automatic lockout after 3 failed PIN attempts
 - **👁️ Hidden PIN Input** - Asterisk masking during PIN entry
 - **🔄 PIN Management** - Secure PIN change functionality with validation
 - **🛡️ Session Security** - PIN required for each sensitive operation
 
-### 💰 **Advanced Banking Operations**
+### 💰 **Complete Banking Operations**
 - **📈 Smart Deposits** - With confirmation prompts and validation
 - **📉 Intelligent Withdrawals** - Balance verification and daily limits ($1,000)
 - **💸 Account Transfers** - Secure money transfers between accounts
-- **📊 Complete Transaction History** - Detailed logs with timestamps and IDs
+- **�️ Account Deletion** - Secure account closure with PIN confirmation
+- **�📊 Complete Transaction History** - Detailed logs with timestamps and IDs
 - **⚡ Real-time Balance Updates** - Instant balance calculations
 
-### � **Intelligent Error Handling**
+### 🔄 **Intelligent Error Handling**
 - **🎯 Custom Exception System** - `InsufficientFundsException`, `InvalidPinException`, etc.
 - **🔄 Recursive Error Recovery** - Never get kicked out, always try again or cancel
 - **❌ Graceful Cancellation** - Type "cancel" anywhere to abort operations
@@ -109,9 +147,9 @@ flowchart TD
 - **📋 Transaction Types** - Deposit, Withdrawal, Transfer, Interest, Fee
 - **🔍 History Filtering** - View by date range or recent transactions
 
-### � **Professional Administration**
-- **👨‍💼 Admin Dashboard** - System overview and management tools
-- **📊 System Statistics** - Total accounts, balances, transaction counts
+### 👨‍💼 **Professional Administration**
+- **� Admin Dashboard** - System overview and management tools
+- **� System Statistics** - Total accounts, balances, transaction counts
 - **💾 Backup Management** - Create data backups with timestamps
 - **🔓 Account Management** - Unlock locked accounts
 - **📈 Account Overview** - View all accounts and their status
@@ -187,10 +225,11 @@ Account Number: 47382
 4. Transfer Money
 5. View Transaction History
 6. Change PIN
-7. Admin Functions
-8. Exit
+7. Delete Account
+8. Admin Functions
+9. Exit
 
-Choose an option 1-8:
+Choose an option 1-9:
 ```
 
 ### 📈 **Smart Deposit Process**
@@ -214,7 +253,25 @@ Processing your deposit...
 Transaction ID: A1B2C3D4
 ```
 
-### 🔄 **Error Recovery Example**
+### �️ **Account Deletion Process**
+```
+⚠️  === Account Deletion ===
+WARNING: This action cannot be undone!
+Account: John Doe (47382)
+Current Balance: $0.00
+
+Are you absolutely sure you want to delete this account?
+1. Yes, delete my account
+2. No, keep my account
+Choose option (1 or 2): 1
+
+Please enter your PIN to confirm account deletion:
+Enter PIN: ****
+✅ Account has been successfully deleted.
+Thank you for banking with us.
+```
+
+### �🔄 **Error Recovery Example**
 ```
 📉 === Withdraw Funds ===
 Current Balance: $50.00
@@ -239,46 +296,64 @@ Do you want to proceed with this withdrawal?
 
 ## 🛠️ **Technical Implementation**
 
-### 📁 **Project Structure**
+### 📁 **SOLID Project Structure**
 ```
 BankingSystem/
-├── 🏦 BankAccount.cs           # Core banking business logic
-├── 🎮 UserInterface.cs         # Console UI and user interaction
-├── 📊 Transaction.cs           # Transaction data models
-├── ⚠️  BankingExceptions.cs     # Custom exception classes
-├── 💾 DataPersistence.cs       # File storage and backup system
-├── 🚀 Program.cs               # Application entry point
-├── 📦 BankAccountProj.csproj   # Project configuration
-├── 🏗️ BankingSystem.sln        # Solution file
-└── 📖 README.md                # This documentation
+├── 🚀 MainProgram.cs              # SOLID entry point with DI setup
+├── 🔌 Interfaces.cs               # All service contracts
+├── 🏦 BankAccountSOLID.cs         # Core account operations (SRP)
+├── � AuthenticationService.cs    # PIN validation and security (SRP)
+├── ✅ TransactionProcessor.cs     # Transaction validation (SRP)
+├── 👤 AccountManager.cs           # Account lifecycle management (SRP)
+├── 💾 JsonDataPersistence.cs     # Data storage implementation (SRP)
+├── 🎮 ConsoleUI.cs               # Pure UI operations (SRP)
+├── 🎯 BankingController.cs       # Business logic coordination (SRP)
+├── � Transaction.cs             # Transaction data models
+├── ⚠️ BankingExceptions.cs       # Custom exception classes
+├── 📦 BankAccountProj.csproj     # Project configuration
+├── 🏗️ BankingSystem.sln          # Solution file
+└── 📖 README.md                  # This documentation
+
+Legacy Files (for comparison):
+├── 🏦 BankAccount.cs             # Original monolithic version
+├── 🎮 UserInterface.cs           # Original UI with mixed concerns
+├── 💾 DataPersistence.cs         # Original data layer
+└── 🚀 Program.cs                 # Original entry point
 ```
 
-### 🧩 **Core Components**
+### 🧩 **SOLID Components**
 
-#### 🏦 `BankAccount` Class - *Banking Engine*
+#### 🔌 `Interfaces.cs` - *Service Contracts*
 ```csharp
-public class BankAccount
+// Clean separation of concerns through interfaces
+IBankAccount          // Account operations
+IAuthenticationService // PIN validation
+ITransactionProcessor // Transaction validation  
+IAccountManager      // Account management
+IDataPersistence     // Data storage
+IConsoleUI          // User interface
+IBankingController  // Business coordination
+```
+
+#### 🏦 `BankAccountSOLID.cs` - *Single Responsibility Account*
+```csharp
+public class BankAccountSOLID : IBankAccount
 {
-    // 🔐 Security Features
-    - PIN validation and management
-    - Account locking mechanism
-    - Failed attempt tracking
+    // ✅ Single Responsibility: Only account data and basic operations
+    - Account properties (Name, Number, Balance)
+    - Basic operations (Deposit, Withdraw, Transfer)
+    - Transaction history management
     
-    // 💰 Core Operations
-    - Deposit() with validation and logging
-    - WithDraw() with limits and error handling
-    - TransferTo() for inter-account transfers
-    
-    // 📊 Transaction Management
-    - Complete transaction history
-    - Daily withdrawal limits
-    - Balance overflow protection
+    // ❌ No longer responsible for:
+    - PIN validation (moved to AuthenticationService)
+    - Transaction validation (moved to TransactionProcessor)
+    - UI operations (moved to ConsoleUI)
 }
 ```
 
-#### 🎮 `UserInterface` Class - *User Experience Layer*
+#### 🔐 `AuthenticationService.cs` - *Security Specialist*
 ```csharp
-public static class UserInterface
+public class AuthenticationService : IAuthenticationService
 {
     // 🔄 Recursive Error Handling
     - TryAgainOrCancel() methodology

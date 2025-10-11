@@ -6,13 +6,13 @@ namespace BankAccountProj;
 
 public class BankAccount
 {
-    private string accountNumber;
-    private string accountName;
+    private string accountNumber = null!;
+    private string accountName = null!;
     private decimal balance;
-    private string pin;
+    private string pin = null!;
     private int failedPinAttempts;
     private bool isLocked;
-    private List<Transaction> transactionHistory;
+    private List<Transaction> transactionHistory = null!;
     private DateTime lastAccessTime;
 
     // Constants
@@ -318,5 +318,14 @@ public class BankAccount
             .OrderByDescending(t => t.Timestamp)
             .ToList()
             .AsReadOnly();
+    }
+
+    /// <summary>
+    /// Stub method for compatibility with SOLID version - not used in original version
+    /// </summary>
+    public void SetAuthenticationService(object authService)
+    {
+        // This method is only used by the SOLID version
+        // The original version handles authentication internally
     }
 }
