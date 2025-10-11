@@ -7,78 +7,45 @@
 
 A **enterprise-grade** console-based banking application built with C# that simulates real banking operations with advanced security, error handling, and user experience features.
 
-## 🌟 **System Workflow Diagram**
+## 🌟 **System Workflow Overview**
 
 ```mermaid
 flowchart TD
-    A[🚀 Application Start] --> B[📂 Load Existing Accounts]
-    B --> C[👤 Create New Account]
-    C --> D{🔐 PIN Setup}
-    D -->|Valid PIN| E[📝 Account Created]
-    D -->|Invalid| F[❌ Retry or Cancel]
-    F -->|Retry| D
-    F -->|Cancel| C
-    E --> G[🏠 Main Menu]
+    A[🚀 Start Application] --> B[ Create Account]
+    B --> C[🔐 Set 4-Digit PIN]
+    C --> D[🏠 Main Menu]
     
-    G --> H[💰 Check Balance]
-    G --> I[📈 Make Deposit]
-    G --> J[📉 Withdraw Funds]
-    G --> K[💸 Transfer Money]
-    G --> L[📊 Transaction History]
-    G --> M[🔑 Change PIN]
-    G --> N[👨‍💼 Admin Functions]
-    G --> O[🚪 Exit & Save]
+    D --> E[💰 Check Balance]
+    D --> F[📈 Make Deposit]
+    D --> G[📉 Withdraw Money]
+    D --> H[💸 Transfer Funds]
+    D --> I[📊 View History]
+    D --> J[🔑 Change PIN]
+    D --> K[ Exit]
     
-    H --> P{🔐 PIN Auth}
-    I --> P
-    J --> P
-    K --> P
-    L --> P
-    M --> Q{🔐 Current PIN}
+    E --> L{🔐 PIN Required}
+    F --> L
+    G --> L
+    H --> L
+    I --> L
+    J --> L
     
-    P -->|Success| R[✅ Execute Operation]
-    P -->|Failed| S[❌ Retry or Cancel]
-    Q -->|Success| T[🔄 Change PIN Process]
-    Q -->|Failed| S
+    L -->|✅ Valid PIN| M[✅ Execute Operation]
+    L -->|❌ Invalid PIN| N[� Try Again or Cancel]
     
-    R --> U{📋 Confirm Operation?}
-    U -->|Yes| V[⚡ Process Transaction]
-    U -->|No| W[🔙 Return to Menu]
+    M --> O[💾 Auto-Save Data]
+    O --> D
     
-    V --> X{✅ Success?}
-    X -->|Yes| Y[💾 Save Data & Confirm]
-    X -->|No| Z[❌ Error Handler]
+    N -->|🔄 Retry| L
+    N -->|❌ Cancel| D
     
-    Z --> AA{🔄 Try Again?}
-    AA -->|Yes| R
-    AA -->|No| W
-    
-    S --> AB{🔄 Try Again?}
-    AB -->|Yes| P
-    AB -->|No| W
-    
-    Y --> W
-    W --> G
-    T --> W
-    
-    N --> AC[📊 View All Accounts]
-    N --> AD[💾 Create Backup]
-    N --> AE[📈 System Statistics]
-    N --> AF[🔓 Unlock Account]
-    AC --> G
-    AD --> G
-    AE --> G
-    AF --> G
-    
-    O --> AG[💾 Save All Data]
-    AG --> AH[👋 Goodbye]
+    K --> P[💾 Save & Exit]
+    P --> Q[👋 Goodbye]
     
     style A fill:#e1f5fe
-    style G fill:#f3e5f5
-    style R fill:#e8f5e8
-    style V fill:#fff3e0
-    style Y fill:#e8f5e8
-    style Z fill:#ffebee
+    style D fill:#f3e5f5
+    style M fill:#e8f5e8
+    style P fill:#fff3e0
 ```
 
 ## 🚀 **Architecture Overview**
