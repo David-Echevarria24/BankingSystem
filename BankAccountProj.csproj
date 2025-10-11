@@ -7,4 +7,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="SimpleVersion\**" />
+    <EmbeddedResource Remove="SimpleVersion\**" />
+    <None Remove="SimpleVersion\**" />
+  </ItemGroup>
+
 </Project>

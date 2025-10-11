@@ -7,7 +7,16 @@
 
 A **professional-grade** console banking application built with C# following **SOLID principles** and enterprise design patterns. Features advanced security, comprehensive transaction management, and production-ready architecture.
 
-## 🌟 **System Workflow Overview**
+## � **Two Versions Available**
+
+| Version | Best For | Files | Complexity |
+|---------|----------|-------|------------|
+| **🏫 [Simple Version](SimpleVersion/)** | Learning, Beginners, Understanding Code | 3 files | Easy |
+| **🏢 Enterprise Version** (Main folder) | Production, Teams, SOLID Learning | 12+ files | Advanced |
+
+> 💡 **New to programming?** Start with the [Simple Version](SimpleVersion/) - it does the same things but is much easier to follow!
+
+## �🌟 **System Workflow Overview**
 
 ```mermaid
 flowchart TD
@@ -296,7 +305,43 @@ Do you want to proceed with this withdrawal?
 
 ## 🛠️ **Technical Implementation**
 
-### 📁 **SOLID Project Structure**
+### 📁 **Repository Structure**
+```
+BankingSystem/
+├── 🏢 Enterprise Version (Main Folder) - SOLID Architecture
+│   ├── 🚀 MainProgram.cs              # SOLID entry point with DI setup
+│   ├── 🔌 Interfaces.cs               # All service contracts
+│   ├── 🏦 BankAccountSOLID.cs         # Core account operations (SRP)
+│   ├── 🔐 AuthenticationService.cs    # PIN validation and security (SRP)
+│   ├── ✅ TransactionProcessor.cs     # Transaction validation (SRP)
+│   ├── 👤 AccountManager.cs           # Account lifecycle management (SRP)
+│   ├── 💾 JsonDataPersistence.cs     # Data storage implementation (SRP)
+│   ├── 🎮 ConsoleUI.cs               # Pure UI operations (SRP)
+│   ├── 🎯 BankingController.cs       # Business logic coordination (SRP)
+│   ├── 📊 Transaction.cs             # Transaction data models
+│   ├── ⚠️ BankingExceptions.cs       # Custom exception classes
+│   ├── 📦 BankAccountProj.csproj     # Project configuration
+│   ├── 🏗️ BankingSystem.sln          # Solution file
+│   └── 📖 README.md                  # This documentation
+│
+└── 🏫 SimpleVersion/ - Learning Version
+    ├── 🏦 SimpleBankAccount.cs        # All banking logic in one place
+    ├── 🎮 SimpleUI.cs                 # All user interface code
+    ├── 🚀 SimpleProgram.cs            # Simple entry point
+    └── 📖 README.md                   # Simple version docs
+```
+
+### 🎯 **Choose Your Path**
+
+| If You Want To... | Use This Version |
+|-------------------|-----------------|
+| 📚 **Learn C# basics** | [Simple Version](SimpleVersion/) |
+| 🎓 **Understand banking logic** | [Simple Version](SimpleVersion/) |
+| 🏗️ **Study SOLID principles** | Enterprise Version (main folder) |
+| 🏢 **Build production apps** | Enterprise Version (main folder) |
+| 👥 **Work in teams** | Enterprise Version (main folder) |
+
+### 📁 **Enterprise SOLID Structure**
 ```
 BankingSystem/
 ├── 🚀 MainProgram.cs              # SOLID entry point with DI setup
