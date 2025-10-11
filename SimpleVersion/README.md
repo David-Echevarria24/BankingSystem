@@ -7,7 +7,6 @@ This is a simplified version of the banking system that's perfect for beginners 
 ## 🎯 **Why This Version?**
 
 - ✅ **Super Easy to Follow** - Everything in just 3 files
-- ✅ **Beginner Friendly** - Lots of comments explaining what each part does
 - ✅ **All Features Included** - PIN security, transactions, transfers, account deletion
 - ✅ **Simple Structure** - No interfaces, dependency injection, or complex patterns
 

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BankAccountProj")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+85d7303cf44b116f08832f3ef6dcc339db87ea75")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+47efc879a3052eff7ed784ddf5063c884edfece6")]
 [assembly: System.Reflection.AssemblyProductAttribute("BankAccountProj")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BankAccountProj")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

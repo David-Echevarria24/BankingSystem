@@ -233,7 +233,7 @@ namespace BankAccountProj
             WaitForUser();
         }
 
-        // Handle money transfer
+        
         private static void HandleTransfer(SimpleBankAccount account, List<SimpleBankAccount> allAccounts)
         {
             if (!GetPinAndVerify(account)) return;
@@ -277,7 +277,7 @@ namespace BankAccountProj
             WaitForUser();
         }
 
-        // Show transaction history
+        
         private static void ShowTransactionHistory(SimpleBankAccount account)
         {
             if (!GetPinAndVerify(account)) return;
@@ -309,7 +309,7 @@ namespace BankAccountProj
             WaitForUser();
         }
 
-        // Handle PIN change
+        
         private static void HandlePinChange(SimpleBankAccount account)
         {
             Console.WriteLine("\n🔑 === Change PIN ===");
